@@ -11,8 +11,8 @@
     {
       "name": "corven",
       "source": "./plugins/corven",
-      "description": "Build, test and deploy CKB smart contracts in Corven IDE workspaces from Claude.",
-      "version": "0.1.1",
+      "description": "Build, test and deploy CKB smart contracts and Fiber payment-channel apps in Corven IDE workspaces from Claude.",
+      "version": "0.2.0",
       "category": "development",
       "keywords": [
         "ckb",
@@ -20,7 +20,9 @@
         "smart-contracts",
         "rust",
         "risc-v",
-        "mcp"
+        "mcp",
+        "fiber",
+        "payment-channels"
       ]
     }
   ]

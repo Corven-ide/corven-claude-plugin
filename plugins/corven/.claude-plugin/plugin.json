@@ -1,7 +1,7 @@
 {
   "name": "corven",
-  "version": "0.1.1",
-  "description": "Work in your Corven IDE workspaces from Claude: create and start workspaces, edit files, build and test CKB contracts, run commands and deploy to your private devnet.",
+  "version": "0.2.0",
+  "description": "Work in your Corven IDE workspaces from Claude: create and start workspaces, edit files, build and test CKB contracts, run commands, deploy to your private devnet, and run Fiber payment channels (FNN 0.9.0, 0.10.1, 0.11.0-rc2, 2\u20136 nodes, hosted LSP).",
   "author": {
     "name": "Corven",
     "url": "https://corvanide.space"
@@ -13,7 +13,9 @@
     "smart-contracts",
     "rust",
     "risc-v",
-    "mcp"
+    "mcp",
+    "fiber",
+    "payment-channels"
   ],
   "userConfig": {
     "access_token": {

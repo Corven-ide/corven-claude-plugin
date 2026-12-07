@@ -2,9 +2,10 @@
 
 A Claude Code plugin that connects Claude to [Corven IDE](https://corvanide.space):
 cloud workspaces for Nervos CKB smart contracts (Rust, RISC-V), each with a
-private CKB devnet. Claude can create and start your workspaces, read and edit
-files, build and test contracts, run commands in the workspace container, and
-deploy to the devnet. Everything runs in Corven's cloud, not on your machine.
+private CKB devnet and an optional private Fiber network. Claude can create and
+start your workspaces, read and edit files, build and test contracts, run
+commands in the workspace container, deploy to the devnet, and build Fiber
+payment-channel apps. Everything runs in Corven's cloud, not on your machine.
 
 ## Install
 
@@ -36,6 +37,8 @@ To change or replace your token later: `/plugin`, pick **corven**, then
 - "Create a Corven workspace from the simple-udt template, start it and build it"
 - "In my time-lock workspace, make the lock also accept a second owner, then run the tests"
 - "Deploy hello-world to my devnet and show the deployment"
+- "Start Fiber 0.11.0-rc2 with 3 nodes in a line and send a multi-hop payment from node 1 to node 3"
+- "Build a pay-per-request API on Fiber in a new workspace and prove it works"
 
 Claude asks before anything that can't be undone (deleting files, running
 shell commands).
@@ -44,8 +47,9 @@ shell commands).
 
 | Part | |
 |---|---|
-| MCP server `corven` | 24 tools: workspaces, files, build, test, run, debug, devnet, deploy |
+| MCP server `corven` | 33 tools: workspaces, files, build, test, run, debug, devnet, deploy, Fiber |
 | Skill `corven-workspaces` | The Corven workflow, so Claude starts workspaces before building, reads before writing, and so on |
+| Skill `corven-fiber` | Fiber on the devnet: versions (0.9.0, 0.10.1, 0.11.0-rc2), 2–6 nodes, topologies, invoices, multi-hop payments, hosted LSP |
 | Command `/corven:status` | Checks the connection and lists your workspaces |
 
 ## Settings
