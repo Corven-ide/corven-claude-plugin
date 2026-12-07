@@ -12,9 +12,16 @@
       "name": "corven",
       "source": "./plugins/corven",
       "description": "Build, test and deploy CKB smart contracts in Corven IDE workspaces from Claude.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "development",
-      "keywords": ["ckb", "nervos", "smart-contracts", "rust", "risc-v", "mcp"]
+      "keywords": [
+        "ckb",
+        "nervos",
+        "smart-contracts",
+        "rust",
+        "risc-v",
+        "mcp"
+      ]
     }
   ]
 }

@@ -14,7 +14,7 @@ private CKB devnet. Use the `corven` MCP tools; nothing runs on the user's machi
    `create_workspace` (templates: `hello-world`, `simple-udt`, `time-lock`).
 2. `start_workspace`, then poll `get_workspace` until `workspace.status` is
    `RUNNING` (usually under a minute). Files, build, test and commands need it running.
-3. Read before you write: `list_files`, then `read_file`. `write_file` replaces
+3. Read before you write: `list_files` (paths start with `ckb-rust-script/`), then `read_file`. `write_file` replaces
    the whole file, so send the complete new content.
 4. `build` (runs `make build`), then `test`. Fix errors and repeat. Read the
    compiler output carefully; long output is trimmed to its start and end.
@@ -23,7 +23,9 @@ private CKB devnet. Use the `corven` MCP tools; nothing runs on the user's machi
 
 ## Notes
 
-- Paths are relative to the project root, e.g. `contracts/<name>/src/main.rs`.
+- File paths start with the project folder, `ckb-rust-script/`, e.g.
+  `ckb-rust-script/contracts/<name>/src/main.rs`. Call `list_files` once before
+  reading or writing so you use real paths.
 - `run_command` runs `bash -lc` in the container for anything else
   (`cargo check`, `cargo test -p <crate>`, `ckb-debugger --help`). Prefer the
   dedicated tools when one fits.

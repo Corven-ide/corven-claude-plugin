@@ -1,13 +1,20 @@
 {
   "name": "corven",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Work in your Corven IDE workspaces from Claude: create and start workspaces, edit files, build and test CKB contracts, run commands and deploy to your private devnet.",
   "author": {
     "name": "Corven",
     "url": "https://corvanide.space"
   },
   "homepage": "https://corvanide.space",
-  "keywords": ["ckb", "nervos", "smart-contracts", "rust", "risc-v", "mcp"],
+  "keywords": [
+    "ckb",
+    "nervos",
+    "smart-contracts",
+    "rust",
+    "risc-v",
+    "mcp"
+  ],
   "userConfig": {
     "access_token": {
       "type": "string",
