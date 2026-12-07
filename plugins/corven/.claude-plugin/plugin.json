@@ -1,12 +1,15 @@
 {
   "name": "corven",
-  "version": "0.3.0",
-  "description": "Work in your Corven IDE workspaces from Claude: create and start workspaces, edit files, build and test CKB contracts, run commands, deploy to your private devnet, and run Fiber payment channels with CKB or UDT tokens (FNN 0.9.0, 0.10.1, 0.11.0-rc2, 2\u20136 nodes, hosted LSP).",
+  "version": "0.3.1",
+  "description": "Work in your Corven IDE workspaces from Claude: create and start workspaces, edit files, build and test CKB contracts, run commands, deploy to your private devnet, and run Fiber payment channels with CKB or UDT tokens (FNN 0.9.0, 0.10.1, 0.11.0-rc2, 2–6 nodes, hosted LSP).",
   "author": {
     "name": "Corven",
     "url": "https://corvanide.space"
   },
   "homepage": "https://corvanide.space",
+  "privacyPolicyUrl": "https://corvanide.space/privacy",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
   "keywords": [
     "ckb",
     "nervos",
