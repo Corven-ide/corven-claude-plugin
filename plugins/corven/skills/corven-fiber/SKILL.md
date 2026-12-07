@@ -20,7 +20,10 @@ use the `Fibd` currency and nothing touches testnet or mainnet.
      existing setup. It deletes the Fiber nodes and their channels (the devnet
      chain and files stay), so say so and ask before using it.
 3. `fiber_status` shows the setup and each node: running, version, pubkey,
-   channels with balances in shannons (1 CKB = 100,000,000 shannons).
+   channels with balances in shannons and in CKB (`localBalanceCkb`), and
+   `channelFeatures` on 0.11+ (FNN reports `0x1` for its channels; 0.9/0.10
+   channels don't have the field). The LSP node's token is left out unless
+   you pass `includeToken: true`.
 
 If `start_fiber` says the devnet was created before Fiber support, the fix is
 `reset_devnet`, which deletes the devnet chain and contracts deployed to it.
@@ -34,22 +37,27 @@ Ask the user first.
   each, `ring`) or explicit `links`. It opens channels that share a node one
   after another and waits until node 1's graph knows them, so multi-hop
   payments can route.
-- Each side keeps about 99 CKB in reserve, so fund channels with 200+ CKB. A
-  500 CKB channel leaves about 401 CKB spendable for the funder.
-- A channel only carries funds one way at first: the funder holds the balance.
+- Each side keeps about 100 CKB in reserve, so fund channels with 200+ CKB. A
+  500 CKB channel leaves about 400 CKB spendable for the funder (401 on 0.9.0).
+- A new channel holds everything on the funder's side, so it can only send
+  that way at first. A payment back needs the receiver to have been paid
+  enough first: every hop must hold the amount plus fees. "no path found" or
+  "insufficient balance" usually means exactly this, not a broken route.
 
 ## Invoices and payments
 
 - `fiber_new_invoice` on the node that gets paid (amountCkb), then
   `fiber_pay` from the payer with the invoice string. `fiber_pay` waits for
-  Success or Failed. Multi-hop works when a route exists; intermediate nodes
-  charge a small routing fee (about 0.1% in tests).
+  Success or Failed. Multi-hop works when a route exists; each intermediate
+  node charges a small routing fee (0.1% per hop in tests: 50 CKB over
+  1→2→3→4 cost 0.10005 CKB).
 - To check whether an invoice was paid (e.g. in a paywall), call
   `get_invoice` on the receiving node with the payment hash and look at
   `status` (`Open` before, `Paid` after). Confirm field names with `fiber_rpc`
   before relying on them; they can change between versions.
-- `fiber_rpc` calls any node method directly (params as in the FNN RPC docs;
-  amounts there are hex shannons, e.g. 100 CKB = `"0x2540be400"`).
+- `fiber_rpc` calls any node method on nodes 1–6 directly (params as in the
+  FNN RPC docs; amounts there are hex shannons, e.g. 100 CKB = `"0x2540be400"`).
+  Tool inputs like `amountCkb` are in CKB.
 
 ## Apps in the workspace
 
@@ -63,8 +71,11 @@ Ask the user first.
 ## Hosted LSP (0.11.0-rc2)
 
 - `start_fiber` with `version: "0.11.0-rc2"` and `lspNode: N`.
-- That node's RPC needs `Authorization: Bearer <authToken>` (from
-  `fiber_status`); Corven adds it for its own tools and `fiber_rpc`.
+- That node's RPC needs `Authorization: Bearer <authToken>`; get the token
+  with `fiber_status` and `includeToken: true` only when an app needs it.
+  Corven adds it for its own tools and `fiber_rpc`.
+- A call without a valid token still returns HTTP 200, with a JSON-RPC error
+  `-32999 Unauthorized` in the body: check the body, not the status code.
 - `lsp_get_status`, `lsp_register_tenant`, `lsp_list_tenants`,
   `lsp_get_payment_delivery` and the external funding / signing methods
   (`open_channel_with_external_funding`, `submit_signed_funding_tx`, …) are
