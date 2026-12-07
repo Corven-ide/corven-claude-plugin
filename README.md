@@ -38,6 +38,7 @@ To change or replace your token later: `/plugin`, pick **corven**, then
 - "In my time-lock workspace, make the lock also accept a second owner, then run the tests"
 - "Deploy hello-world to my devnet and show the deployment"
 - "Start Fiber 0.11.0-rc2 with 3 nodes in a line and send a multi-hop payment from node 1 to node 3"
+- "Issue devnet UDT to my Fiber nodes and pay a token invoice over a UDT channel"
 - "Build a pay-per-request API on Fiber in a new workspace and prove it works"
 
 Claude asks before anything that can't be undone (deleting files, running
@@ -47,9 +48,9 @@ shell commands).
 
 | Part | |
 |---|---|
-| MCP server `corven` | 33 tools: workspaces, files, build, test, run, debug, devnet, deploy, Fiber |
+| MCP server `corven` | 35 tools: workspaces, files, build, test, run, debug, devnet, deploy, Fiber (CKB and UDT) |
 | Skill `corven-workspaces` | The Corven workflow, so Claude starts workspaces before building, reads before writing, and so on |
-| Skill `corven-fiber` | Fiber on the devnet: versions (0.9.0, 0.10.1, 0.11.0-rc2), 2–6 nodes, topologies, invoices, multi-hop payments, hosted LSP |
+| Skill `corven-fiber` | Fiber on the devnet: versions (0.9.0, 0.10.1, 0.11.0-rc2), 2–6 nodes, topologies, CKB and UDT invoices, multi-hop payments, hosted LSP |
 | Command `/corven:status` | Checks the connection and lists your workspaces |
 
 ## Settings

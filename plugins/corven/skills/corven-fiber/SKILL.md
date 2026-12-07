@@ -1,6 +1,6 @@
 ---
 name: corven-fiber
-description: How to build and test apps on CKB Fiber (payment channels) in a Corven workspace through the corven MCP tools — starting Fiber nodes on the workspace devnet, choosing the FNN version (0.9.0, 0.10.1, 0.11.0-rc2), node counts and channel topologies, hosted LSP, invoices, payments and multi-hop routing. Use when the user mentions Fiber, FNN, payment channels, invoices, channel topologies, multi-hop payments, V2 channels or a hosted LSP in Corven.
+description: How to build and test apps on CKB Fiber (payment channels) in a Corven workspace through the corven MCP tools — starting Fiber nodes on the workspace devnet, choosing the FNN version (0.9.0, 0.10.1, 0.11.0-rc2), node counts and channel topologies, hosted LSP, CKB and UDT (token, e.g. cWBTC-style) invoices, payments and multi-hop routing. Use when the user mentions Fiber, FNN, payment channels, invoices, UDT/xUDT/stablecoin/cWBTC payments, channel topologies, multi-hop payments, V2 channels or a hosted LSP in Corven.
 ---
 
 # Fiber in Corven workspaces
@@ -18,7 +18,8 @@ use the `Fibd` currency and nothing touches testnet or mainnet.
    - `lspNode`: run the hosted LSP service on that node (0.11+ only).
    - `fresh: true`: needed to change the version, node count or LSP node of an
      existing setup. It deletes the Fiber nodes and their channels (the devnet
-     chain and files stay), so say so and ask before using it.
+     chain and files stay; funds in those channels stay locked on the devnet),
+     so say so and ask before using it.
 3. `fiber_status` shows the setup and each node: running, version, pubkey,
    channels with balances in shannons and in CKB (`localBalanceCkb`), and
    `channelFeatures` on 0.11+ (FNN reports `0x1` for its channels; 0.9/0.10
@@ -58,6 +59,23 @@ Ask the user first.
 - `fiber_rpc` calls any node method on nodes 1–6 directly (params as in the
   FNN RPC docs; amounts there are hex shannons, e.g. 100 CKB = `"0x2540be400"`).
   Tool inputs like `amountCkb` are in CKB.
+
+## UDT (token) payments
+
+Fiber's testnet guides pay with cWBTC from a faucet. On Corven's devnet the
+same flow uses a devnet xUDT that every node already whitelists:
+
+1. `fiber_issue_udt` (node, amount) puts tokens in a node's wallet; check
+   with `fiber_udt_balances`. Fund every node that will open a channel.
+2. `fiber_open_channel` or `fiber_open_channels` with `udtAmount`: Corven
+   opens the channel with the token and accepts it on the other node (UDT
+   channels are never auto-accepted here).
+3. `fiber_new_invoice` with `udtAmount` (instead of `amountCkb`), then
+   `fiber_pay` as usual. Multi-hop works; routing fees are paid in the token.
+
+UDT amounts are raw whole units (no decimals): "10" means 10 units, not 10
+tokens. In `fiber_status`, UDT channels have `asset: "udt"` and balances in
+units. Channels still use some CKB for capacity and fees.
 
 ## Apps in the workspace
 
