@@ -1,0 +1,20 @@
+{
+  "name": "corven",
+  "owner": {
+    "name": "Corven",
+    "url": "https://corvanide.space"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for Corven IDE, cloud workspaces for Nervos CKB smart contracts."
+  },
+  "plugins": [
+    {
+      "name": "corven",
+      "source": "./plugins/corven",
+      "description": "Build, test and deploy CKB smart contracts in Corven IDE workspaces from Claude.",
+      "version": "0.1.0",
+      "category": "development",
+      "keywords": ["ckb", "nervos", "smart-contracts", "rust", "risc-v", "mcp"]
+    }
+  ]
+}
