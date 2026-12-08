@@ -85,6 +85,8 @@ units. Channels still use some CKB for capacity and fees.
   It has no Node.js yet.
 - Start long-running servers in the background (`setsid nohup … &`) and keep
   using the workspace: it stops after about 20 idle minutes.
+- For a web UI (a payment dashboard, a shop): Bind servers to 0.0.0.0, use relative URLs, then call list_ports to get the preview link for the user.
+  Fiber and CKB node ports are never given preview links.
 
 ## Hosted LSP (0.11.0-rc2)
 

@@ -30,6 +30,10 @@ private CKB devnet. Use the `corven` MCP tools; nothing runs on the user's machi
   (`cargo check`, `cargo test -p <crate>`, `ckb-debugger --help`). Prefer the
   dedicated tools when one fits.
 - `delete_path` and `run_command` can't be undone; say what they'll do first.
+- Web apps (dashboards, dev servers): Bind servers to 0.0.0.0, use relative URLs, then call list_ports to get the preview link for the user.
+  Start them in the background (`setsid nohup … > app.log 2>&1 &`). The link
+  (`previewUrl`) is private to the workspace owner and works while the
+  workspace runs; `get_workspace` also returns `previewUrls`.
 - Workspaces stop after a period without use. If a tool says the runtime is not
   running, start it again.
 - A tool error starting with "Invalid, expired or revoked access token" means

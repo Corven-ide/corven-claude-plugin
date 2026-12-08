@@ -12,7 +12,7 @@
       "name": "corven",
       "source": "./plugins/corven",
       "description": "Build, test and deploy CKB smart contracts and Fiber payment-channel apps in Corven IDE workspaces from Claude.",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "category": "development",
       "keywords": [
         "ckb",
